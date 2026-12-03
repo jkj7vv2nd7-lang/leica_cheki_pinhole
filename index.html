@@ -183,22 +183,37 @@
       padding: 10px 16px;
       margin: -10mm -12mm 14px -12mm;
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
       border-bottom: 3px solid #c8102e;
     }
-    .print-btn {
-      background: #c8102e;
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar-btn {
+      display: inline-block;
       color: #ffffff;
+      text-decoration: none;
       border: none;
-      padding: 8px 16px;
+      padding: 7px 13px;
       border-radius: 6px;
       font-weight: bold;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
+      line-height: 1.2;
     }
-    .print-btn:hover { background: #a60d26; }
+    .btn-kids { background: #0369a1; }
+    .btn-kids:hover { background: #0284c7; }
+    .btn-pdf { background: #0f766e; }
+    .btn-pdf:hover { background: #0d9488; }
+    .btn-print { background: #c8102e; }
+    .btn-print:hover { background: #a60d26; }
     @media print {
       .print-toolbar { display: none !important; }
     }
@@ -208,8 +223,12 @@
   <main class="document-flow">
 
   <div class="print-toolbar">
-    <div><strong>🖨️ A4実寸印刷ガイド：</strong> 印刷設定で「倍率：100%（実際のサイズ）」「余白：デフォルト」を選んでください</div>
-    <button class="print-btn" onclick="window.print()">この型紙を印刷 / PDF保存</button>
+    <div><strong>🖨️ A4実寸印刷：</strong> 倍率「100%（実際のサイズ）」で印刷してください</div>
+    <div class="toolbar-actions">
+      <a class="toolbar-btn btn-kids" href="kids_guide.html" target="_blank" rel="noopener">📖 子どもたち用ガイド</a>
+      <a class="toolbar-btn btn-pdf" href="cheki_leica_designer_edition.pdf" download>📥 PDF版をダウンロード</a>
+      <button class="toolbar-btn btn-print" onclick="window.print()">🖨️ このページを印刷</button>
+    </div>
   </div>
 
 
