@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ローライフレックス風 二眼レフ・チェキピンホールカメラ型紙</title>
+  <style>
+    :root {
+      --primary: #1a1a1a;
+      --accent: #0f766e;
+      --red: #c8102e;
+      --surface: #f5f5f5;
+      --border: #d4d4d4;
+      --text: #171717;
+      --muted: #525252;
+      --bg: #ffffff;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm 12mm;
+      background: var(--bg);
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+    }
+    @page :first {
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: var(--text);
+      letter-spacing: normal;
+    }
+    @media screen {
+      html, body { background: #e5e7eb; }
+      body { max-width: 210mm; margin: 0 auto; padding: 10mm 12mm; background: #ffffff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+    }
+
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 16px;
+      margin: -10mm -12mm 14px -12mm;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toolbar-btn {
+      display: inline-block;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .btn-home { background: #475569; }
+    .btn-guide { background: #0369a1; }
+    .btn-pdf { background: #0f766e; }
+    .btn-print { background: #c8102e; }
+    @media print {
+      .print-toolbar { display: none !important; }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+
+    .header-banner {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .kicker {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-size: 18pt;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 4px 0;
+      color: var(--primary);
+    }
+    .subtitle { font-size: 10pt; color: var(--muted); margin: 0; }
+
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 12px 0 6px 0;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+      color: var(--primary);
+      break-after: avoid;
+    }
+    h3 { font-size: 10.5pt; font-weight: 700; margin: 6px 0 4px 0; color: var(--primary); }
+    p { margin: 0 0 6px 0; }
+    ul, ol { margin: 0 0 6px 0; padding-inline-start: 18px; }
+    li { margin-bottom: 3px; font-size: 10pt; }
+
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; }
+    th, td {
+      text-align: start;
+      padding: 5px 8px;
+      font-size: 9.8pt;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--primary); color: #ffffff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: var(--surface); }
+
+    .callout {
+      background: #f0fdfa;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+    .callout-title { font-weight: 700; color: var(--accent); font-size: 10pt; margin-bottom: 2px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0; }
+    .box { border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; break-inside: avoid; }
+    .box h3 { margin-top: 0; }
+
+    .template-page { break-before: page; page-break-before: always; }
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+    .sheet-title { font-size: 12pt; font-weight: 800; color: var(--primary); }
+    .sheet-meta { font-size: 9.5pt; color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .legend { font-size: 9.5pt; color: var(--muted); margin-bottom: 4px; }
+
+    svg.template-svg { display: block; width: 184mm; height: auto; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <div><strong>🖨️ A4実寸印刷：</strong> 倍率「100%（実際のサイズ）」で印刷してください</div>
+    <div class="toolbar-actions">
+      <a class="toolbar-btn btn-home" href="index.html">📷 ライカ版へ</a>
+      <a class="toolbar-btn btn-pdf" href="rolleiflex_pinhole_edition.pdf" download>📥 PDFダウンロード</a>
+      <button class="toolbar-btn btn-print" onclick="window.print()">🖨️ このページを印刷</button>
+    </div>
+  </div>
+
+  <main class="document-flow">
+
+    <!-- PAGE 1: TLR OPTICAL & CONSTRUCTION GUIDE -->
+    <div class="header-banner">
+      <div class="kicker">TWIN-LENS REFLEX (TLR) / INSTAX MINI PINHOLE CAMERA (1:1 SCALE / A4)</div>
+      <h1>ローライフレックス風 二眼レフ・チェキピンホールカメラ型紙</h1>
+      <p class="subtitle">『PINHOLE写真入門』準拠の精密計算×チェキ縦向き撮影。ウエストレベルファインダー＆デザイナーズ外装4種</p>
+    </div>
+
+    <svg width="184mm" height="15mm" viewBox="0 0 184 15" style="display:block; margin: 2px auto 8px;">
+      <rect x="0.5" y="0.5" width="183" height="14" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.3"/>
+      <text x="5" y="5.5" font-size="3.5" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">実寸確認スケール（必ず「100%・拡大縮小なし」で印刷し、定規で100mmを確認）</text>
+      <line x1="10" y1="11.5" x2="110" y2="11.5" stroke="#171717" stroke-width="0.6"/>
+      <line x1="10" y1="8" x2="10" y2="12" stroke="#171717" stroke-width="0.6"/>
+      <line x1="60" y1="8.5" x2="60" y2="12" stroke="#171717" stroke-width="0.5"/>
+      <line x1="110" y1="8" x2="110" y2="12" stroke="#171717" stroke-width="0.6"/>
+      <line x1="30" y1="10" x2="30" y2="11.5" stroke="#171717" stroke-width="0.35"/>
+      <line x1="50" y1="9.5" x2="50" y2="11.5" stroke="#171717" stroke-width="0.4"/>
+      <line x1="80" y1="10" x2="80" y2="11.5" stroke="#171717" stroke-width="0.35"/>
+      <line x1="100" y1="9.5" x2="100" y2="11.5" stroke="#171717" stroke-width="0.4"/>
+      <text x="114" y="12" font-size="3.3" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">0 ←―――― 50mm ――――→ 100mm</text>
+    </svg>
+
+    <h2>1. 二眼レフ専用の精密光学設計（チェキ縦向き）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">設計項目</th>
+          <th style="width:72%">計算値と設計根拠（チェキ画面 46×62mm ／ 対角 77.2mm ／ ISO 800）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>像距離（焦点距離）と画角</strong></td>
+          <td>内寸奥行 <strong>42.0 mm</strong>。対角画角 <strong>85.2°</strong>（水平57.4°／垂直72.9°）、35mmカメラ換算 <strong>約24mm相当</strong>の歪みの少ない自然な広角です。</td>
+        </tr>
+        <tr>
+          <td><strong>最適ピンホール径（理論値）</strong></td>
+          <td>レイリーの式（d = 1.9√(f×λ), λ=0.00055mm）より、理論最適径は <strong>Φ 0.289 mm</strong>（約F145）です。</td>
+        </tr>
+        <tr>
+          <td><strong>2穴ピンホール切替</strong></td>
+          <td>スライダーHで天候別に切り替え：<br><strong>① 晴天用（Φ0.24mm / F175）</strong>＝ 露出 約1〜2秒 ／ <strong>② くもり・日陰用（Φ0.32mm / F131）</strong>＝ 露出 約2〜5秒</td>
+        </tr>
+        <tr>
+          <td><strong>二眼レフ・ファインダー</strong></td>
+          <td>上段ファインダー室（高さ48mm）と下段撮影室（高さ92mm）を<strong>黒厚紙の仕切り板で完全遮光分離</strong>。上段に45°の鏡とトレーシングペーパーを入れれば、上から覗ける本物のカメラオブスキュラになります。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">人に見せびらかしたくなる4つの新作デザイナーズ外装（4〜7ページ目）</div>
+      <p style="margin:0;">① <strong>R-1 アール・デコ・エメラルド＆ゴールド</strong> ／ ② <strong>R-2 クラシック・ボタニカル（ネイビー×カッパー）</strong> ／ ③ <strong>R-3 フレンチ・カフェ・ギンガム＆ローズ</strong> ／ ④ <strong>R-4 ホワイトフェイス・パステルミント</strong>。裏蓋や折り畳みフードまで全身お揃いの柄で着せ替えられます！</p>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>2. 用意するもの</h3>
+        <ul>
+          <li><strong>黒ケント紙（厚さ約1mm）</strong>：A4サイズ 2枚（2・3ページ目用）</li>
+          <li><strong>カラー印刷用紙</strong>：好きなデザイン 1枚（4〜7ページ目）</li>
+          <li><strong>チェキフィルム（instax mini）</strong>＋ 排出用チェキ本体</li>
+          <li><strong>アルミ箔・アルミ缶</strong>（20mm角×2）、縫い針、#1000紙やすり</li>
+          <li>（任意）上段ファインダー用：トレーシングペーパー、100均ミラー小片</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>3. 組み立ての順番</h3>
+        <ol>
+          <li><strong>本体箱（2ページ目）</strong>：縦長ボディを折り、内部の中央線に<strong>仕切り板（3ページ目）</strong>を貼って上下を遮光分離します。</li>
+          <li><strong>シャッター＆交換ユニット（3ページ目）</strong>：A〜D・E〜Hを組み、下段前面の中央穴に接着します。</li>
+          <li><strong>裏蓋＆フード（3ページ目）</strong>：縦向きチェキ裏蓋と、上面の折りたたみファインダーフードを作ります。</li>
+          <li><strong>外装（4〜7ページ目）</strong>：好みの柄を切り抜き、本体・上面・裏蓋・レンズ飾りを貼ります。</li>
+        </ol>
+      </div>
+    </div>
+
+
+    <!-- PAGE 2: DETAILED ASSEMBLY & CHEKI FILM GUIDE -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">二眼レフ版：詳しい組み立て方 ＆ チェキフィルムのセット・撮影手順</div>
+        <div class="sheet-meta">ガイドページ</div>
+      </div>
+
+      <h2>A. カメラの組み立て方（5ステップ）</h2>
+      <div class="two-col">
+        <div class="box">
+          <h3>1. 本体箱と「上下の遮光仕切り」</h3>
+          <ol>
+            <li>シート①を切り抜き、赤線で山折りして箱型に組み立てます（内面は必ず黒色）。</li>
+            <li>シート②の<strong>仕切り板（60×42）</strong>の四辺ののりしろを折り、本体内側の青い線（上48mm／下92mmの境目）に隙間なくボンドで貼ります。<strong>下段の撮影室に上から光が漏れないようにするのが最重要ポイント</strong>です。</li>
+          </ol>
+          <h3>2. ピンホールとシャッター</h3>
+          <ol>
+            <li>アルミ板2枚（20mm角）の中心に、晴天用（Φ0.24mm）と曇り用（Φ0.32mm）の針穴を開け、裏のバリを紙やすりで削ります。</li>
+            <li>シート②の <strong>A→C→（Bを挟む）→D</strong> の順に重ねて接着し、さらに前面に <strong>E→F→G（中にスライダーH）</strong> を重ねて、本体下段の中央穴（□16）に貼ります。</li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>3. ファインダーと裏蓋の工作</h3>
+          <ol>
+            <li>シート②の<strong>フード枠</strong>を四角く折り、上面の□36覗き窓の縁に接着します（上段に45°の鏡とトレーシングペーパーを入れると、上から覗いて構図を確認できます）。</li>
+            <li>シート②の<strong>縦向きチェキ裏蓋（62×94）</strong>の四隅ののりしろを内側に折って接着し、箱状の蓋を作ります。</li>
+          </ol>
+          <h3>4. デザイナーズ外装の貼り付け</h3>
+          <ol>
+            <li>4〜7ページ目（R-1〜R-4）から好きな柄を1つ選び、中央のシャッター窓と上段の穴を抜いて本体・上面・裏蓋に貼り付けます。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>B. チェキフィルムのセットと撮影・現像のやり方</h2>
+      <div class="callout" style="background:#fef2f2; border-inline-start-color:#c8102e;">
+        <div class="callout-title" style="color:#c8102e;">⚠️ 必ず守ること：フィルムの出し入れは「完全な暗闇」で！</div>
+        <p style="margin:0;">チェキフィルムはカラー用（すべての光に反応する）のため、白黒暗室用の<strong>赤いライトの下でも感光してしまいます</strong>。ステップ1とステップ3は、光が一切入らないダークバッグ（遮光袋）の中か、夜間に電気を消した窓のない部屋で手探りで行ってください。</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">手順</th>
+            <th style="width:16%">場所</th>
+            <th style="width:66%">詳しいやり方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① セット</strong></td>
+            <td><strong>真っ暗な場所</strong></td>
+            <td>カートリッジからチェキフィルムを1枚取り出し、<strong>黒い撮影面を手前（ピンホール側）</strong>に向けて、裏蓋内側の青点線枠（54×86mm）にマスキングテープ等で軽く留めます（※下端の現像液が入った膨らみを強く押さないでください）。そのまま裏蓋を本体に被せ、輪ゴム2本で十字に固定します。</td>
+          </tr>
+          <tr>
+            <td><strong>② 撮影</strong></td>
+            <td><strong>明るい屋外</strong></td>
+            <td>シャッター（B）が閉じているのを確認して外に出ます。カメラをベンチや手すりなど動かない場所に置き、天気に応じてスライダー（H）を合わせ、シャッター（B）を引いて<strong>晴天なら1〜2秒、曇りなら2〜5秒</strong>開けてすぐ閉じます。</td>
+          </tr>
+          <tr>
+            <td><strong>③ 戻す</strong></td>
+            <td><strong>真っ暗な場所</strong></td>
+            <td>暗い場所で裏蓋を外してフィルムを取り出し、元の空のチェキカートリッジの一番上にそっと差し込み直します。そのまま<strong>チェキ本体にカートリッジを入れて裏蓋を「カチッ」と閉じます</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>④ 現像</strong></td>
+            <td><strong>明るい部屋</strong></td>
+            <td>チェキ本体のレンズを手や黒ビニールテープで完全に塞いだ状態で、シャッターを1回押します。フィルムが自動排出され、約90秒でカラー写真が浮かび上がります！</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGE 2: TLR BODY NET (60 x 140 x 42) -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">シート①：二眼レフ本体（暗箱 60×140×42mm）展開図</div>
+        <div class="sheet-meta">実寸 1:1（黒厚紙推奨）</div>
+      </div>
+      <div class="legend">
+        <strong>線の見方：</strong> 実線（黒）＝切り抜き ／ 破線（赤）＝山折り ／ 灰色＝のりしろ（※内面は必ず黒色）
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 246" xmlns="http://www.w3.org/2000/svg">
+        <line x1="132" y1="5" x2="182" y2="5" stroke="#171717" stroke-width="0.5"/>
+        <line x1="132" y1="3" x2="132" y2="7" stroke="#171717" stroke-width="0.5"/>
+        <line x1="182" y1="3" x2="182" y2="7" stroke="#171717" stroke-width="0.5"/>
+        <text x="157" y="3.5" text-anchor="middle" font-size="3.0" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">50mm 確認</text>
+
+        <!-- BODY NET: width = 42 + 60 + 42 = 144mm (centered in 184 -> x=20) -->
+        <!-- height = 8(flap) + 42(top) + 140(front: 48 upper + 92 lower) + 42(bottom) + 8(flap) = 240mm -->
+        <g transform="translate(20, 4)">
+          <path d="M 42,8 L 46,0 L 98,0 L 102,8" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="72" y="5.5" text-anchor="middle" font-size="2.7" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">のりしろ</text>
+
+          <!-- Top (60 x 42) with 36x36 Finder Window -->
+          <rect x="42" y="8" width="60" height="42" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <rect x="54" y="11" width="36" height="36" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="72" y="28" text-anchor="middle" font-size="3.0" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">上面 60×42</text>
+          <text x="72" y="33" text-anchor="middle" font-size="2.6" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">□36覗き窓を抜く</text>
+
+          <!-- Left Side (42 x 140) -->
+          <rect x="0" y="50" width="42" height="140" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <path d="M 0,50 L 4,42 L 38,42 L 42,50" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <path d="M 0,190 L 4,198 L 38,198 L 42,190" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <line x1="0" y1="98" x2="42" y2="98" stroke="#0369a1" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <text x="21" y="122" text-anchor="middle" font-size="3.2" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">左側面</text>
+          <text x="21" y="128" text-anchor="middle" font-size="2.6" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">42 × 140 mm</text>
+
+          <!-- Front (60 x 140): Upper 48mm Finder, Lower 92mm Taking Chamber -->
+          <rect x="42" y="50" width="60" height="140" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <!-- Divider line at y = 50 + 48 = 98 -->
+          <line x1="42" y1="98" x2="102" y2="98" stroke="#0369a1" stroke-width="0.45" stroke-dasharray="2,1.5"/>
+          <text x="72" y="96.5" text-anchor="middle" font-size="2.4" fill="#0369a1" font-family="Noto Sans CJK JP, sans-serif">▼ 内側に仕切り板を貼る位置（上48/下92）</text>
+
+          <!-- Upper Finder Lens hole Φ20mm at (72, 74) -->
+          <circle cx="72" cy="74" r="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="72" y="61" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">上段：ファインダー室</text>
+          <text x="72" y="88" text-anchor="middle" font-size="2.5" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">Φ20穴（鏡・スクリーン用）</text>
+
+          <!-- Lower Taking Lens hole □16mm at (72, 144) -->
+          <rect x="64" y="136" width="16" height="16" fill="#e5e5e5" stroke="#171717" stroke-width="0.5"/>
+          <rect x="46" y="125" width="52" height="38" fill="none" stroke="#0369a1" stroke-width="0.3" stroke-dasharray="2,1.5"/>
+          <line x1="56" y1="144" x2="88" y2="144" stroke="#c8102e" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+          <line x1="72" y1="128" x2="72" y2="160" stroke="#c8102e" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+          <text x="72" y="114" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">下段：撮影室 (60×92mm)</text>
+          <text x="72" y="170" text-anchor="middle" font-size="2.5" fill="#0369a1" font-family="Noto Sans CJK JP, sans-serif">青枠：シャッター貼付位置(□16抜)</text>
+
+          <!-- Right Side (42 x 140) -->
+          <rect x="102" y="50" width="42" height="140" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <path d="M 102,50 L 106,42 L 140,42 L 144,50" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <path d="M 102,190 L 106,198 L 140,198 L 144,190" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <line x1="102" y1="98" x2="144" y2="98" stroke="#0369a1" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <text x="123" y="122" text-anchor="middle" font-size="3.2" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">右側面</text>
+          <text x="123" y="128" text-anchor="middle" font-size="2.6" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">42 × 140 mm</text>
+
+          <!-- Bottom (60 x 42) -->
+          <rect x="42" y="190" width="60" height="42" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <text x="72" y="210" text-anchor="middle" font-size="3.1" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">底面（60 × 42 mm）</text>
+          <text x="72" y="216" text-anchor="middle" font-size="2.6" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">像距離 42.0 mm</text>
+
+          <path d="M 42,232 L 46,240 L 98,240 L 102,232" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="72" y="237.5" text-anchor="middle" font-size="2.7" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">のりしろ</text>
+
+          <!-- Red fold lines -->
+          <line x1="42" y1="8" x2="102" y2="8" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="42" y1="50" x2="102" y2="50" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="42" y1="190" x2="102" y2="190" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="42" y1="232" x2="102" y2="232" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="42" y1="50" x2="42" y2="190" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="102" y1="50" x2="102" y2="190" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 3: SHUTTER, EXCHANGE UNIT, DIVIDER, HOOD, VERTICAL CHEKI BACK LID -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">シート②：シャッター・交換ユニット・仕切り板・フード・縦向き裏蓋</div>
+        <div class="sheet-meta">実寸 1:1（黒厚紙推奨）</div>
+      </div>
+      <div class="legend">
+        <strong>注意：</strong> 仕切り板は上下の室を光漏れなく分けるため、のりしろを折り曲げて隙間にボンドで接着します。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 244" xmlns="http://www.w3.org/2000/svg">
+        <line x1="132" y1="5" x2="182" y2="5" stroke="#171717" stroke-width="0.5"/>
+        <line x1="132" y1="3" x2="132" y2="7" stroke="#171717" stroke-width="0.5"/>
+        <line x1="182" y1="3" x2="182" y2="7" stroke="#171717" stroke-width="0.5"/>
+        <text x="157" y="3.5" text-anchor="middle" font-size="3.0" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">50mm 確認</text>
+
+        <!-- SHUTTER UNIT A, C, B, D (52x38) -->
+        <text x="2" y="8" font-size="3.5" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【シャッターユニット（A〜D）】</text>
+        <g transform="translate(2, 11)">
+          <rect x="0" y="0" width="52" height="36" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="14" y="13" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="6" font-size="3.3" font-weight="bold" fill="#171717">A</text>
+        </g>
+        <g transform="translate(58, 11)">
+          <path d="M 0,0 L 52,0 L 52,7 L 10,7 L 10,29 L 52,29 L 52,36 L 0,36 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="6" font-size="3.3" font-weight="bold" fill="#171717">C</text>
+        </g>
+        <g transform="translate(114, 11)">
+          <path d="M 0,8 L 18,8 L 18,12 L 42,12 L 42,2 L 50,0 L 50,36 L 42,34 L 42,24 L 18,24 L 18,28 L 0,28 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="15" font-size="3.3" font-weight="bold" fill="#171717">B</text>
+        </g>
+        <g transform="translate(2, 51)">
+          <rect x="0" y="0" width="52" height="36" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="12" y="10" width="16" height="16" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="6" font-size="3.3" font-weight="bold" fill="#171717">D</text>
+        </g>
+
+        <!-- EXCHANGE UNIT E, F, G, H -->
+        <text x="60" y="55" font-size="3.5" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【2穴ピンホール交換（E〜H）】</text>
+        <g transform="translate(60, 59)">
+          <rect x="0" y="0" width="30" height="34" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="9" y="11" width="12" height="12" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="3" y="6" font-size="3.1" font-weight="bold" fill="#171717">E</text>
+        </g>
+        <g transform="translate(94, 59)">
+          <path d="M 0,0 L 30,0 L 30,6 L 6,6 L 6,28 L 30,28 L 30,34 L 0,34 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="3" y="6" font-size="3.1" font-weight="bold" fill="#171717">F</text>
+        </g>
+        <g transform="translate(128, 59)">
+          <path d="M 0,0 L 30,0 L 30,6 L 6,6 L 6,28 L 30,28 L 30,34 L 0,34 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="3" y="6" font-size="3.1" font-weight="bold" fill="#171717">G</text>
+        </g>
+
+        <g transform="translate(2, 97)">
+          <path d="M 0,4 L 12,4 L 12,0 L 76,0 L 76,4 L 88,4 L 88,20 L 76,20 L 76,24 L 12,24 L 12,20 L 0,20 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <line x1="44" y1="0" x2="44" y2="24" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="1.5,1"/>
+          <rect x="24" y="7" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="54" y="7" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <text x="4" y="13" font-size="3.1" font-weight="bold" fill="#171717">H</text>
+          <text x="94" y="10" font-size="2.7" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">スライダーH：中央の赤線で折り、2つの□10穴に</text>
+          <text x="94" y="15.5" font-size="2.7" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">①晴天用(Φ0.24)と②曇り用(Φ0.32)を挟みます</text>
+        </g>
+
+        <!-- LOWER HALF: LEFT = VERTICAL CHEKI BACK LID (62 x 94 + 10mm flaps = 82 x 114), RIGHT = DIVIDER & HOOD & FOIL -->
+        <line x1="0" y1="125" x2="184" y2="125" stroke="#d4d4d4" stroke-width="0.4"/>
+
+        <!-- Vertical Cheki Back Lid (lower half, x=4..86, y=130..244) -->
+        <text x="4" y="131" font-size="3.3" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【縦向きチェキ裏蓋（62×94mm）】</text>
+        <g transform="translate(4, 134)">
+          <rect x="10" y="10" width="62" height="94" fill="none" stroke="#c8102e" stroke-width="0.45" stroke-dasharray="2,1.5"/>
+          <rect x="10" y="0" width="62" height="10" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="10" y="104" width="62" height="10" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="0" y="10" width="10" height="94" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="72" y="10" width="10" height="94" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="0" y="0" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="72" y="0" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="104" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="72" y="104" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+
+          <!-- Cheki 54x86 vertical centered inside 62x94 -> offset +4, +4 -->
+          <rect x="14" y="14" width="54" height="86" fill="none" stroke="#0369a1" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <text x="41" y="54" text-anchor="middle" font-size="2.9" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">チェキ(54×86mm)</text>
+          <text x="41" y="60" text-anchor="middle" font-size="2.5" fill="#0369a1" font-family="Noto Sans CJK JP, sans-serif">黒い面を手前に貼る</text>
+        </g>
+
+        <!-- Divider Plate (60 x 42 + 6mm tabs = 72 x 54) at right top -->
+        <text x="94" y="131" font-size="3.3" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【上下遮光仕切り板】</text>
+        <g transform="translate(96, 135)">
+          <rect x="6" y="6" width="60" height="42" fill="none" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="1.5,1"/>
+          <rect x="6" y="0" width="60" height="6" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="6" y="48" width="60" height="6" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="6" width="6" height="42" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="66" y="6" width="6" height="42" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <text x="36" y="28" text-anchor="middle" font-size="3.0" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">仕切り板 (60×42)</text>
+        </g>
+
+        <!-- Waist-Level Finder Hood (4 flaps 36x22 + glue tab) & Foil squares -->
+        <text x="94" y="197" font-size="3.3" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【折りたたみファインダーフード ＆ アルミ板】</text>
+        <g transform="translate(94, 201)">
+          <!-- 4 panels of 22mm wide x 20mm high -> total 88 x 20 + 6mm tab -->
+          <rect x="0" y="0" width="20" height="22" fill="none" stroke="#171717" stroke-width="0.4"/>
+          <rect x="20" y="0" width="20" height="22" fill="none" stroke="#171717" stroke-width="0.4"/>
+          <rect x="40" y="0" width="20" height="22" fill="none" stroke="#171717" stroke-width="0.4"/>
+          <rect x="60" y="0" width="20" height="22" fill="none" stroke="#171717" stroke-width="0.4"/>
+          <rect x="80" y="0" width="6" height="22" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="22" width="80" height="5" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <text x="40" y="12" text-anchor="middle" font-size="2.7" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">フード枠（折って上面□36窓に貼る）</text>
+          <text x="43" y="34" text-anchor="middle" font-size="2.5" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">※アルミ板20mm角×2枚は余白の黒紙から切り出してください</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 4: R-1 ART DECO EMERALD & GOLD FULL SET -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装 R-1：アール・デコ・エメラルド＆ゴールド</div>
+        <div class="sheet-meta">実寸 1:1（全身フルカバー）</div>
+      </div>
+      <div class="legend">
+        <strong>1920年代の宝飾品風：</strong> 深緑のエメラルドに輝くゴールドの幾何学扇形。本体・上面・裏蓋までお揃いです。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 244" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="pat-artdeco" width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="#064e3b"/>
+            <path d="M 0,16 A 8,8 0 0 1 16,16" fill="none" stroke="#fbbf24" stroke-width="0.6"/>
+            <path d="M 3,16 A 5,5 0 0 1 13,16" fill="none" stroke="#fbbf24" stroke-width="0.5"/>
+            <path d="M 8,8 L 8,16 M 8,16 L 14,10 M 8,16 L 2,10" stroke="#fbbf24" stroke-width="0.4" opacity="0.8"/>
+            <circle cx="8" cy="4" r="1" fill="#fde68a"/>
+          </pattern>
+        </defs>
+
+        <!-- Body Jacket: Left 43 + Front 62 + Right 43 = 148mm, Height 142mm -->
+        <g transform="translate(18, 4)">
+          <rect x="0" y="0" width="43" height="142" fill="url(#pat-artdeco)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="43" y="0" width="62" height="142" fill="url(#pat-artdeco)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="105" y="0" width="43" height="142" fill="url(#pat-artdeco)" stroke="#171717" stroke-width="0.45"/>
+
+          <!-- Art Deco Gold Frame & Faceplate -->
+          <rect x="46" y="3" width="56" height="136" fill="none" stroke="#fbbf24" stroke-width="0.9"/>
+          <rect x="48" y="5" width="52" height="42" fill="#022c22" stroke="#fbbf24" stroke-width="0.6"/>
+          <text x="74" y="11" text-anchor="middle" font-size="2.6" font-weight="bold" fill="#fde68a" font-family="serif">ROLLEI DECO</text>
+          <!-- Upper Viewing Lens Ring (Φ28) -->
+          <circle cx="74" cy="27" r="14" fill="#fbbf24" stroke="#171717" stroke-width="0.4"/>
+          <circle cx="74" cy="27" r="10" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="74" y="28" text-anchor="middle" font-size="2.3" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">抜く</text>
+
+          <!-- Lower Shutter Window (42x36) -->
+          <rect x="53" y="76" width="42" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="74" y="93" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="74" y="98" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <!-- Side crank & strap lugs -->
+          <circle cx="21.5" cy="94" r="11" fill="#d97706" stroke="#fde68a" stroke-width="0.6"/>
+          <circle cx="21.5" cy="94" r="4" fill="#064e3b" stroke="#fde68a" stroke-width="0.4"/>
+          <circle cx="126.5" cy="94" r="8" fill="#d97706" stroke="#fde68a" stroke-width="0.6"/>
+        </g>
+
+        <!-- Bottom row: Top Cover (62x44) + Back Lid Cover (62x94) -->
+        <g transform="translate(12, 152)">
+          <!-- Top Cover (62 x 44) -->
+          <rect x="0" y="0" width="62" height="44" fill="#022c22" stroke="#171717" stroke-width="0.45"/>
+          <rect x="13" y="4" width="36" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="31" y="23" text-anchor="middle" font-size="2.6" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">□36 窓を抜く</text>
+          <text x="31" y="50" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">上面カバー（62×44）</text>
+
+          <!-- Back Lid Cover (94 x 62 rotated horizontally to fit cleanly!) -->
+          <rect x="70" y="0" width="94" height="62" fill="url(#pat-artdeco)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="74" y="4" width="86" height="54" fill="none" stroke="#fbbf24" stroke-width="0.7"/>
+          <text x="117" y="33" text-anchor="middle" font-size="3.2" font-weight="bold" fill="#fde68a" font-family="serif">ROLLEI ART DECO</text>
+          <text x="117" y="68" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">裏蓋背面カバー（94×62）</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 5: R-2 BOTANICAL TAPESTRY (NAVY & COPPER) -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装 R-2：クラシック・ボタニカル（ネイビー×カッパー）</div>
+        <div class="sheet-meta">実寸 1:1（全身フルカバー）</div>
+      </div>
+      <div class="legend">
+        <strong>モリス風タペストリー：</strong> 深いネイビーにアンティーク調の草花と銅色（カッパー）の枠が映える大人デザイン。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 244" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="pat-morris" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="#1e293b"/>
+            <path d="M 10,2 Q 16,10 10,18 Q 4,10 10,2 Z" fill="#334155" stroke="#94a3b8" stroke-width="0.4"/>
+            <circle cx="10" cy="10" r="2.2" fill="#e11d48"/>
+            <circle cx="3" cy="4" r="1.3" fill="#fbbf24"/>
+            <circle cx="17" cy="16" r="1.3" fill="#fbbf24"/>
+            <path d="M 0,10 Q 5,6 10,10 T 20,10" fill="none" stroke="#4ade80" stroke-width="0.45" opacity="0.6"/>
+          </pattern>
+        </defs>
+
+        <g transform="translate(18, 4)">
+          <rect x="0" y="0" width="43" height="142" fill="url(#pat-morris)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="43" y="0" width="62" height="142" fill="url(#pat-morris)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="105" y="0" width="43" height="142" fill="url(#pat-morris)" stroke="#171717" stroke-width="0.45"/>
+
+          <rect x="46" y="3" width="56" height="136" fill="none" stroke="#d97706" stroke-width="0.9"/>
+          <rect x="48" y="5" width="52" height="42" fill="#0f172a" stroke="#d97706" stroke-width="0.6"/>
+          <text x="74" y="11" text-anchor="middle" font-size="2.6" font-weight="bold" fill="#fed7aa" font-family="serif">BOTANICAL TLR</text>
+          <circle cx="74" cy="27" r="14" fill="#b45309" stroke="#fed7aa" stroke-width="0.5"/>
+          <circle cx="74" cy="27" r="10" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="74" y="28" text-anchor="middle" font-size="2.3" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">抜く</text>
+
+          <rect x="53" y="76" width="42" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="74" y="93" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="74" y="98" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <circle cx="21.5" cy="94" r="11" fill="#b45309" stroke="#fed7aa" stroke-width="0.6"/>
+          <circle cx="126.5" cy="94" r="8" fill="#b45309" stroke="#fed7aa" stroke-width="0.6"/>
+        </g>
+
+        <g transform="translate(12, 152)">
+          <rect x="0" y="0" width="62" height="44" fill="#0f172a" stroke="#171717" stroke-width="0.45"/>
+          <rect x="13" y="4" width="36" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="31" y="23" text-anchor="middle" font-size="2.6" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">□36 窓を抜く</text>
+          <text x="31" y="50" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">上面カバー（62×44）</text>
+
+          <rect x="70" y="0" width="94" height="62" fill="url(#pat-morris)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="74" y="4" width="86" height="54" fill="none" stroke="#d97706" stroke-width="0.7"/>
+          <text x="117" y="33" text-anchor="middle" font-size="3.2" font-weight="bold" fill="#fed7aa" font-family="serif">BOTANICAL TAPESTRY</text>
+          <text x="117" y="68" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">裏蓋背面カバー（94×62）</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 6: R-3 FRENCH GINGHAM & ROSE -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装 R-3：フレンチ・カフェ ギンガム＆ローズ</div>
+        <div class="sheet-meta">実寸 1:1（全身フルカバー）</div>
+      </div>
+      <div class="legend">
+        <strong>おしゃれ雑貨風：</strong> カフェオレカラーのギンガムチェックとクリーム＆ローズの可愛い組み合わせ。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 244" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="pat-gingham" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="#fff1f2"/>
+            <rect x="0" y="0" width="6" height="12" fill="#fda4af" opacity="0.45"/>
+            <rect x="0" y="0" width="12" height="6" fill="#fda4af" opacity="0.45"/>
+          </pattern>
+        </defs>
+
+        <g transform="translate(18, 4)">
+          <rect x="0" y="0" width="43" height="142" fill="url(#pat-gingham)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="43" y="0" width="62" height="142" fill="url(#pat-gingham)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="105" y="0" width="43" height="142" fill="url(#pat-gingham)" stroke="#171717" stroke-width="0.45"/>
+
+          <rect x="46" y="3" width="56" height="136" fill="none" stroke="#be123c" stroke-width="0.8"/>
+          <rect x="48" y="5" width="52" height="42" fill="#fffbeb" stroke="#be123c" stroke-width="0.6"/>
+          <text x="74" y="11" text-anchor="middle" font-size="2.6" font-weight="bold" fill="#9f1239" font-family="serif">PETIT ROLLEI</text>
+          <circle cx="74" cy="27" r="14" fill="#fb7185" stroke="#9f1239" stroke-width="0.5"/>
+          <circle cx="74" cy="27" r="10" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="74" y="28" text-anchor="middle" font-size="2.3" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">抜く</text>
+
+          <rect x="53" y="76" width="42" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="74" y="93" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="74" y="98" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <circle cx="21.5" cy="94" r="11" fill="#fb7185" stroke="#9f1239" stroke-width="0.6"/>
+          <circle cx="126.5" cy="94" r="8" fill="#fb7185" stroke="#9f1239" stroke-width="0.6"/>
+        </g>
+
+        <g transform="translate(12, 152)">
+          <rect x="0" y="0" width="62" height="44" fill="#fffbeb" stroke="#171717" stroke-width="0.45"/>
+          <rect x="13" y="4" width="36" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="31" y="23" text-anchor="middle" font-size="2.6" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">□36 窓を抜く</text>
+          <text x="31" y="50" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">上面カバー（62×44）</text>
+
+          <rect x="70" y="0" width="94" height="62" fill="url(#pat-gingham)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="74" y="4" width="86" height="54" fill="none" stroke="#be123c" stroke-width="0.7"/>
+          <text x="117" y="33" text-anchor="middle" font-size="3.2" font-weight="bold" fill="#9f1239" font-family="serif">PETIT ROLLEI CAFE</text>
+          <text x="117" y="68" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">裏蓋背面カバー（94×62）</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 7: R-4 WHITE FACE PASTEL MINT -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装 R-4：ホワイトフェイス・パステルミント</div>
+        <div class="sheet-meta">実寸 1:1（全身フルカバー）</div>
+      </div>
+      <div class="legend">
+        <strong>ローライ名機オマージュ：</strong> 洗練された白い前面板と爽やかなミントストライプのモダンデザイン。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 244" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="pat-mintstripe" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#a7f3d0"/>
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#6ee7b7" stroke-width="2"/>
+          </pattern>
+        </defs>
+
+        <g transform="translate(18, 4)">
+          <rect x="0" y="0" width="43" height="142" fill="url(#pat-mintstripe)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="43" y="0" width="62" height="142" fill="url(#pat-mintstripe)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="105" y="0" width="43" height="142" fill="url(#pat-mintstripe)" stroke="#171717" stroke-width="0.45"/>
+
+          <rect x="46" y="3" width="56" height="136" fill="none" stroke="#0f766e" stroke-width="0.8"/>
+          <rect x="48" y="5" width="52" height="42" fill="#f8fafc" stroke="#0f766e" stroke-width="0.6"/>
+          <text x="74" y="11" text-anchor="middle" font-size="2.6" font-weight="bold" fill="#0f766e" font-family="sans-serif">ROLLEIFLEX WHITE</text>
+          <circle cx="74" cy="27" r="14" fill="#cbd5e1" stroke="#334155" stroke-width="0.5"/>
+          <circle cx="74" cy="27" r="10" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="74" y="28" text-anchor="middle" font-size="2.3" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">抜く</text>
+
+          <rect x="53" y="76" width="42" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="74" y="93" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="74" y="98" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <circle cx="21.5" cy="94" r="11" fill="#cbd5e1" stroke="#334155" stroke-width="0.6"/>
+          <circle cx="126.5" cy="94" r="8" fill="#cbd5e1" stroke="#334155" stroke-width="0.6"/>
+        </g>
+
+        <g transform="translate(12, 152)">
+          <rect x="0" y="0" width="62" height="44" fill="#f8fafc" stroke="#171717" stroke-width="0.45"/>
+          <rect x="13" y="4" width="36" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+          <text x="31" y="23" text-anchor="middle" font-size="2.6" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">□36 窓を抜く</text>
+          <text x="31" y="50" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">上面カバー（62×44）</text>
+
+          <rect x="70" y="0" width="94" height="62" fill="url(#pat-mintstripe)" stroke="#171717" stroke-width="0.45"/>
+          <rect x="74" y="4" width="86" height="54" fill="none" stroke="#0f766e" stroke-width="0.7"/>
+          <text x="117" y="33" text-anchor="middle" font-size="3.2" font-weight="bold" fill="#0f766e" font-family="sans-serif">WHITE FACE EDITION</text>
+          <text x="117" y="68" text-anchor="middle" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">裏蓋背面カバー（94×62）</text>
+        </g>
+      </svg>
+    </div>
+
+  </main>
+</body>
+</html>
