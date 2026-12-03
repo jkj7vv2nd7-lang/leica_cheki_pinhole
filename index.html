@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>チェキ専用 ライカ風ピンホールカメラ型紙（デザイナーズ・カラー8種）</title>
+  <style>
+    :root {
+      --primary: #1a1a1a;
+      --accent: #c8102e;
+      --blue: #0369a1;
+      --surface: #f5f5f5;
+      --border: #d4d4d4;
+      --text: #171717;
+      --muted: #525252;
+      --bg: #ffffff;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm 12mm;
+      background: var(--bg);
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+    }
+    @page :first {
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: var(--text);
+      letter-spacing: normal;
+    }
+    @media screen {
+      html, body { background: #e5e7eb; }
+      body { max-width: 210mm; margin: 0 auto; padding: 10mm 12mm; background: #ffffff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+
+    .header-banner {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .kicker {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-size: 18pt;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 4px 0;
+      color: var(--primary);
+    }
+    .subtitle {
+      font-size: 10pt;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 12px 0 6px 0;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+      color: var(--primary);
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 6px 0 4px 0;
+      color: var(--primary);
+    }
+    p { margin: 0 0 6px 0; }
+    ul, ol { margin: 0 0 6px 0; padding-inline-start: 18px; }
+    li { margin-bottom: 3px; font-size: 10pt; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+    }
+    th, td {
+      text-align: start;
+      padding: 5px 8px;
+      font-size: 9.8pt;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) { background: var(--surface); }
+
+    .callout {
+      background: #fef2f2;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 10pt;
+      margin-bottom: 2px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 6px 0;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      break-inside: avoid;
+    }
+    .box h3 { margin-top: 0; }
+
+    .template-page {
+      break-before: page;
+      page-break-before: always;
+    }
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+    .sheet-title {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .sheet-meta {
+      font-size: 9.5pt;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .legend {
+      font-size: 9.5pt;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    svg.template-svg {
+      display: block;
+      width: 184mm;
+      height: auto;
+      margin: 0 auto;
+    }
+  
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 16px;
+      margin: -10mm -12mm 14px -12mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      border-bottom: 3px solid #c8102e;
+    }
+    .print-btn {
+      background: #c8102e;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: #a60d26; }
+    @media print {
+      .print-toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+  <div class="print-toolbar">
+    <div><strong>🖨️ A4実寸印刷ガイド：</strong> 印刷設定で「倍率：100%（実際のサイズ）」「余白：デフォルト」を選んでください</div>
+    <button class="print-btn" onclick="window.print()">この型紙を印刷 / PDF保存</button>
+  </div>
+
+
+    <!-- PAGE 1: GUIDE -->
+    <div class="header-banner">
+      <div class="kicker">DESIGNER'S EDITION / INSTAX MINI PINHOLE CAMERA (1:1 SCALE / A4)</div>
+      <h1>チェキ専用 ライカ風ピンホールカメラ型紙（デザイン柄8種）</h1>
+      <p class="subtitle">『PINHOLE写真入門』の遮光構造×世界のデザイナーズ柄。M型4種・バルナック型4種から選べます</p>
+    </div>
+
+    <svg width="184mm" height="15mm" viewBox="0 0 184 15" style="display:block; margin: 2px auto 8px;">
+      <rect x="0.5" y="0.5" width="183" height="14" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.3"/>
+      <text x="5" y="5.5" font-size="3.5" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">実寸確認スケール（必ず「100%・拡大縮小なし」で印刷し、定規で100mmを確認）</text>
+      <line x1="10" y1="11.5" x2="110" y2="11.5" stroke="#171717" stroke-width="0.6"/>
+      <line x1="10" y1="8" x2="10" y2="12" stroke="#171717" stroke-width="0.6"/>
+      <line x1="60" y1="8.5" x2="60" y2="12" stroke="#171717" stroke-width="0.5"/>
+      <line x1="110" y1="8" x2="110" y2="12" stroke="#171717" stroke-width="0.6"/>
+      <line x1="30" y1="10" x2="30" y2="11.5" stroke="#171717" stroke-width="0.35"/>
+      <line x1="50" y1="9.5" x2="50" y2="11.5" stroke="#171717" stroke-width="0.4"/>
+      <line x1="80" y1="10" x2="80" y2="11.5" stroke="#171717" stroke-width="0.35"/>
+      <line x1="100" y1="9.5" x2="100" y2="11.5" stroke="#171717" stroke-width="0.4"/>
+      <text x="114" y="12" font-size="3.3" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">0 ←―――― 50mm ――――→ 100mm</text>
+    </svg>
+
+    <h2>1. チェキ（instax mini）専用設計と露出目安</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%">項目</th>
+          <th style="width:74%">仕様・目安（フィルム外寸 86×54mm ／ 有効画面 62×46mm ／ ISO 800）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>像距離（焦点距離）と画角</strong></td>
+          <td>内寸奥行 <strong>28 mm</strong>（画面対角77.2mmに対し <strong>画角 約108°</strong>／35mm換算 約16mmの超広角）。<br>外寸は幅92×高さ60×奥行30mmと、本物のバルナックライカに近いサイズ感です。</td>
+        </tr>
+        <tr>
+          <td><strong>2段階ピンホール切替</strong></td>
+          <td>スライダーHで天気に応じて切り替えられます：<br><strong>① 晴天用（Φ0.20mm / 約F140）</strong>：細い縫い針 ／ <strong>② くもり・日陰用（Φ0.30mm / 約F93）</strong>：普通の縫い針</td>
+        </tr>
+        <tr>
+          <td><strong>露出時間の目安</strong></td>
+          <td><strong>晴天屋外（Φ0.20mm）＝ 約0.5〜1秒</strong> ／ <strong>くもり・日陰（Φ0.30mm）＝ 約1〜3秒</strong> ／ <strong>明るい室内 ＝ 約10〜30秒</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">チェキフィルムのセット＆現像手順（必ず暗い場所で！）</div>
+      <p style="margin:0;">チェキフィルムの出し入れは<strong>必ず暗室やダークバッグの中</strong>で行います。撮影後、暗い場所で空のチェキカートリッジに戻し、<strong>チェキ本体のレンズを手や黒テープで塞いでシャッターを1回押す</strong>と排出され、約90秒でカラー写真が完成します。</p>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>2. 用意するもの（1人分）</h3>
+        <ul>
+          <li><strong>黒ケント紙（厚さ約1mm）</strong>：A4サイズ 2枚（2・3ページ目用）</li>
+          <li><strong>カラー印刷用紙</strong>：好きなデザイン 1枚（4〜7ページ目）</li>
+          <li><strong>チェキ用フィルム（instax mini）</strong>＋ 排出用のチェキ本体</li>
+          <li><strong>アルミ箔・アルミ缶</strong>（20mm角×2）、縫い針、#1000紙やすり</li>
+          <li><strong>木工用ボンド、黒ビニールテープ、輪ゴム2本</strong></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>3. デザイナーズ外装ラインナップ（全8種）</h3>
+        <ul>
+          <li><strong>M型（4・5ページ目）</strong>：M-1 バウハウス幾何学 ／ M-2 テラゾ＆セージ ／ M-3 和モダン藍麻の葉 ／ M-4 クラシックシボ革</li>
+          <li><strong>バルナック型（6・7ページ目）</strong>：B-1 メンフィスポップ ／ B-2 北欧ボタニカル ／ B-3 ウォールナット木目 ／ B-4 ギャラクシー宇宙</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAGE 2: CHEKI BODY BOX -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">シート①：チェキ専用 カメラ本体（暗箱 90×58×28mm）展開図</div>
+        <div class="sheet-meta">実寸 1:1（黒厚紙推奨）</div>
+      </div>
+      <div class="legend">
+        <strong>線の見方：</strong> 実線（黒）＝切り抜き ／ 破線（赤）＝山折り ／ 灰色＝のりしろ（※内面は必ず黒色）
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 240" xmlns="http://www.w3.org/2000/svg">
+        <line x1="132" y1="6" x2="182" y2="6" stroke="#171717" stroke-width="0.5"/>
+        <line x1="132" y1="4" x2="132" y2="8" stroke="#171717" stroke-width="0.5"/>
+        <line x1="182" y1="4" x2="182" y2="8" stroke="#171717" stroke-width="0.5"/>
+        <text x="157" y="4.2" text-anchor="middle" font-size="3.0" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">50mm 確認</text>
+
+        <g transform="translate(19, 14)">
+          <path d="M 28,8 L 32,0 L 114,0 L 118,8" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="73" y="5.5" text-anchor="middle" font-size="2.8" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">のりしろ</text>
+
+          <rect x="28" y="8" width="90" height="28" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <text x="73" y="23" text-anchor="middle" font-size="3.5" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">上面（90 × 28 mm）</text>
+
+          <rect x="0" y="36" width="28" height="58" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <path d="M 0,36 L 4,28 L 24,28 L 28,36" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <path d="M 0,94 L 4,102 L 24,102 L 28,94" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <text x="14" y="66" text-anchor="middle" font-size="3.2" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">左側面</text>
+
+          <rect x="28" y="36" width="90" height="58" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <rect x="65" y="57" width="16" height="16" fill="#e5e5e5" stroke="#171717" stroke-width="0.5"/>
+          <line x1="57" y1="65" x2="89" y2="65" stroke="#c8102e" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+          <line x1="73" y1="49" x2="73" y2="81" stroke="#c8102e" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+          <rect x="45" y="46" width="56" height="38" fill="none" stroke="#0369a1" stroke-width="0.3" stroke-dasharray="2,1.5"/>
+          <text x="73" y="43" text-anchor="middle" font-size="3.2" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">前面 90 × 58 mm（中央 □16穴を抜く）</text>
+          <text x="73" y="89" text-anchor="middle" font-size="2.7" fill="#0369a1" font-family="Noto Sans CJK JP, sans-serif">青枠：シャッターユニット貼付位置</text>
+
+          <rect x="118" y="36" width="28" height="58" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <path d="M 118,36 L 122,28 L 142,28 L 146,36" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <path d="M 118,94 L 122,102 L 142,102 L 146,94" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <text x="132" y="66" text-anchor="middle" font-size="3.2" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">右側面</text>
+
+          <rect x="28" y="94" width="90" height="28" fill="none" stroke="#171717" stroke-width="0.5"/>
+          <text x="73" y="109" text-anchor="middle" font-size="3.5" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">底面（90 × 28 mm ＝ 像距離 28mm）</text>
+
+          <path d="M 28,122 L 32,130 L 114,130 L 118,122" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="73" y="127.5" text-anchor="middle" font-size="2.8" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">のりしろ</text>
+
+          <line x1="28" y1="8" x2="118" y2="8" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="28" y1="36" x2="118" y2="36" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="28" y1="94" x2="118" y2="94" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="28" y1="122" x2="118" y2="122" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="28" y1="36" x2="28" y2="94" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <line x1="118" y1="36" x2="118" y2="94" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+        </g>
+
+        <line x1="0" y1="162" x2="184" y2="162" stroke="#d4d4d4" stroke-width="0.4"/>
+        <text x="2" y="170" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【ピンホール用アルミ板】20mm角×2枚を切り出して針穴を開けます</text>
+
+        <g transform="translate(8, 178)">
+          <rect x="0" y="0" width="20" height="20" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <circle cx="10" cy="10" r="1.3" fill="none" stroke="#c8102e" stroke-width="0.35"/>
+          <text x="10" y="25" text-anchor="middle" font-size="2.7" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">① 晴天 (Φ0.20)</text>
+
+          <rect x="28" y="0" width="20" height="20" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <circle cx="38" cy="10" r="1.6" fill="none" stroke="#c8102e" stroke-width="0.35"/>
+          <text x="38" y="25" text-anchor="middle" font-size="2.7" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">② 曇り (Φ0.30)</text>
+
+          <text x="58" y="6" font-size="3.2" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">針穴の作り方（『PINHOLE写真入門』準拠）</text>
+          <text x="58" y="12.5" font-size="2.9" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">1. アルミ箔やアルミ缶に針先を当て、回しながら少しずつ穴を開けます。</text>
+          <text x="58" y="18.5" font-size="2.9" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">2. 穴の裏に出たバリを#1000紙やすりで平らに削り、黒マジックで縁を塗ると</text>
+          <text x="58" y="24" font-size="2.9" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">   光の反射（フレア）が抑えられ、くっきり写ります。</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 3: SHUTTER UNIT & CHEKI BACK LID -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">シート②：スライドシャッター(A–D)・交換ユニット(E–H)＆ チェキ裏蓋</div>
+        <div class="sheet-meta">実寸 1:1（文献p.23準拠）</div>
+      </div>
+      <div class="legend">
+        <strong>組み立て順：</strong> A→C→(Bを挟む)→D の順に重ね、前面に E→F→G を重ねてスライダーHを差し込みます。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 240" xmlns="http://www.w3.org/2000/svg">
+        <line x1="132" y1="5" x2="182" y2="5" stroke="#171717" stroke-width="0.5"/>
+        <line x1="132" y1="3" x2="132" y2="7" stroke="#171717" stroke-width="0.5"/>
+        <line x1="182" y1="3" x2="182" y2="7" stroke="#171717" stroke-width="0.5"/>
+        <text x="157" y="3.5" text-anchor="middle" font-size="3.0" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">50mm 確認</text>
+
+        <text x="2" y="9" font-size="3.6" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【シャッターユニット（A〜D）】</text>
+
+        <g transform="translate(2, 12)">
+          <rect x="0" y="0" width="56" height="38" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="16" y="14" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="6" font-size="3.5" font-weight="bold" fill="#171717">A</text>
+          <text x="36" y="20" font-size="2.7" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">□10穴</text>
+        </g>
+
+        <g transform="translate(64, 12)">
+          <path d="M 0,0 L 56,0 L 56,8 L 11,8 L 11,30 L 56,30 L 56,38 L 0,38 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="6" font-size="3.5" font-weight="bold" fill="#171717">C</text>
+          <text x="33" y="20" text-anchor="middle" font-size="2.7" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">Bのガイド枠</text>
+        </g>
+
+        <g transform="translate(126, 12)">
+          <path d="M 0,9 L 20,9 L 20,13 L 44,13 L 44,2 L 54,0 L 54,38 L 44,36 L 44,25 L 20,25 L 20,29 L 0,29 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="16" font-size="3.5" font-weight="bold" fill="#171717">B</text>
+          <text x="30" y="20" text-anchor="middle" font-size="2.6" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">シャッター</text>
+        </g>
+
+        <g transform="translate(2, 54)">
+          <rect x="0" y="0" width="56" height="38" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="13" y="11" width="16" height="16" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="4" y="6" font-size="3.5" font-weight="bold" fill="#171717">D</text>
+          <text x="40" y="20" font-size="2.7" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">□16穴</text>
+        </g>
+
+        <text x="64" y="58" font-size="3.6" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【2穴ピンホール交換ユニット（E〜H）】</text>
+
+        <g transform="translate(64, 62)">
+          <rect x="0" y="0" width="32" height="36" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="10" y="12" width="12" height="12" fill="#e5e5e5" stroke="#171717" stroke-width="0.45"/>
+          <text x="3" y="6" font-size="3.3" font-weight="bold" fill="#171717">E</text>
+        </g>
+        <g transform="translate(100, 62)">
+          <path d="M 0,0 L 32,0 L 32,6 L 6,6 L 6,30 L 32,30 L 32,36 L 0,36 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="3" y="6" font-size="3.3" font-weight="bold" fill="#171717">F</text>
+        </g>
+        <g transform="translate(136, 62)">
+          <path d="M 0,0 L 32,0 L 32,6 L 6,6 L 6,30 L 32,30 L 32,36 L 0,36 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <text x="3" y="6" font-size="3.3" font-weight="bold" fill="#171717">G</text>
+        </g>
+
+        <g transform="translate(2, 102)">
+          <path d="M 0,4 L 12,4 L 12,0 L 76,0 L 76,4 L 88,4 L 88,20 L 76,20 L 76,24 L 12,24 L 12,20 L 0,20 Z" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <line x1="44" y1="0" x2="44" y2="24" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="1.5,1"/>
+          <rect x="24" y="7" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="54" y="7" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <text x="4" y="13" font-size="3.3" font-weight="bold" fill="#171717">H</text>
+          <text x="94" y="10" font-size="2.8" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">スライダーH：中央の赤線で折り、2つの□10穴に</text>
+          <text x="94" y="15.5" font-size="2.8" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">①晴天用(Φ0.20)と②曇り用(Φ0.30)を挟みます</text>
+        </g>
+
+        <line x1="0" y1="132" x2="184" y2="132" stroke="#d4d4d4" stroke-width="0.4"/>
+        <text x="2" y="140" font-size="3.6" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">【チェキ専用 かぶせ式裏蓋（92×60mm）】青い点線枠にチェキフィルム（86×54mm）を貼る</text>
+
+        <g transform="translate(36, 146)">
+          <rect x="10" y="10" width="92" height="60" fill="none" stroke="#c8102e" stroke-width="0.45" stroke-dasharray="2,1.5"/>
+          <rect x="10" y="0" width="92" height="10" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="10" y="70" width="92" height="10" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="0" y="10" width="10" height="60" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="102" y="10" width="10" height="60" fill="none" stroke="#171717" stroke-width="0.45"/>
+          <rect x="0" y="0" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="102" y="0" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="70" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+          <rect x="102" y="70" width="10" height="10" fill="#e5e5e5" stroke="#171717" stroke-width="0.4"/>
+
+          <rect x="13" y="13" width="86" height="54" fill="none" stroke="#0369a1" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <text x="56" y="37" text-anchor="middle" font-size="3.4" font-weight="bold" fill="#171717" font-family="Noto Sans CJK JP, sans-serif">裏蓋内面：チェキ（86×54mm）貼付枠</text>
+          <text x="56" y="44" text-anchor="middle" font-size="2.8" fill="#0369a1" font-family="Noto Sans CJK JP, sans-serif">※黒い撮影面をピンホール側（手前）に向けて貼る</text>
+          <text x="56" y="50" text-anchor="middle" font-size="2.6" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">四隅の灰色は内側に折り曲げて側面に接着</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 4: M-TYPE DESIGNER SKINS 1 & 2 (BAUHAUS & TERRAZZO) -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装①：M型ライカ風（バウハウス ＆ テラゾ柄）</div>
+        <div class="sheet-meta">実寸 1:1（好みの柄を選択）</div>
+      </div>
+      <div class="legend">
+        <strong>使い方：</strong> 好きなデザインを切り抜き、中央の窓（□38mm）を抜いて本体に貼ります。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 242" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- M1: Bauhaus Geometric Pattern -->
+          <pattern id="pat-bauhaus" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="24" height="24" fill="#f5f0e6"/>
+            <rect x="0" y="0" width="12" height="12" fill="#dc2626"/>
+            <rect x="12" y="12" width="12" height="12" fill="#2563eb"/>
+            <circle cx="18" cy="6" r="4.5" fill="#eab308"/>
+            <path d="M 0,24 L 12,12 L 12,24 Z" fill="#171717"/>
+          </pattern>
+          <!-- M2: Terrazzo & Sage Pattern -->
+          <pattern id="pat-terrazzo" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="#e6ece8"/>
+            <polygon points="3,3 7,2 5,6" fill="#d97706"/>
+            <polygon points="12,4 16,6 13,9" fill="#be123c"/>
+            <polygon points="8,12 12,11 10,16" fill="#334155"/>
+            <polygon points="16,14 19,17 15,18" fill="#0d9488"/>
+            <circle cx="4" cy="14" r="1.5" fill="#f59e0b"/>
+            <circle cx="16" cy="3" r="1.2" fill="#475569"/>
+          </pattern>
+          <!-- Silver metallic gradient -->
+          <linearGradient id="grad-silver" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f3f4f6"/>
+            <stop offset="50%" stop-color="#d1d5db"/>
+            <stop offset="100%" stop-color="#e5e7eb"/>
+          </linearGradient>
+        </defs>
+
+        <!-- M-1: BAUHAUS GEOMETRIC -->
+        <text x="2" y="6" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">M-1：バウハウス・ジオメトリック（芸術的カラーブロック柄）</text>
+        <g transform="translate(16, 10)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-bauhaus)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="17" fill="#171717" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="#171717" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#facc15" stroke-width="0.4" stroke-dasharray="2,1.5"/>
+          <rect x="69" y="8" width="14" height="14" fill="#2563eb" stroke="#f5f0e6" stroke-width="0.4"/>
+          <circle cx="46" cy="15" r="6.5" fill="#dc2626" stroke="#f5f0e6" stroke-width="0.4"/>
+          <circle cx="106" cy="15" r="7.5" fill="#eab308" stroke="#f5f0e6" stroke-width="0.4"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#f5f0e6" font-family="sans-serif">BAUHAUS LEICA M</text>
+
+          <rect x="30" y="30" width="92" height="17" fill="#171717" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="47" width="92" height="43" fill="url(#pat-bauhaus)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="40" y="33.5" width="8" height="10" fill="#2563eb" stroke="#f5f0e6" stroke-width="0.45"/>
+          <rect x="55" y="34.5" width="15" height="8" fill="#f5f0e6" stroke="#eab308" stroke-width="0.4"/>
+          <rect x="88" y="35" width="6" height="7" fill="#eab308" stroke="#f5f0e6" stroke-width="0.4"/>
+          <circle cx="108" cy="38.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.35"/>
+
+          <rect x="57" y="50" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="67" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="72" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-bauhaus)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="17" fill="#171717" stroke="#171717" stroke-width="0.4"/>
+        </g>
+
+        <!-- M-2: TERRAZZO & SAGE -->
+        <text x="2" y="122" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">M-2：テラゾ＆セージグリーン（北欧モダン雑貨風）</text>
+        <g transform="translate(16, 126)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-terrazzo)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="17" fill="#6b8e78" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="#6b8e78" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#c8102e" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <rect x="69" y="8" width="14" height="14" fill="#84a991" stroke="#f0fdf4" stroke-width="0.4"/>
+          <circle cx="46" cy="15" r="6.5" fill="#84a991" stroke="#f0fdf4" stroke-width="0.4"/>
+          <circle cx="106" cy="15" r="7.5" fill="#84a991" stroke="#f0fdf4" stroke-width="0.4"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#f0fdf4" font-family="sans-serif">TERRAZZO EDITION M</text>
+
+          <rect x="30" y="30" width="92" height="17" fill="#6b8e78" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="47" width="92" height="43" fill="url(#pat-terrazzo)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="40" y="33.5" width="8" height="10" fill="#1e293b" stroke="#f0fdf4" stroke-width="0.45"/>
+          <rect x="55" y="34.5" width="15" height="8" fill="#f0fdf4" stroke="#334155" stroke-width="0.4"/>
+          <rect x="88" y="35" width="6" height="7" fill="#1e293b" stroke="#f0fdf4" stroke-width="0.4"/>
+          <circle cx="108" cy="38.5" r="3.6" fill="#be123c" stroke="#ffffff" stroke-width="0.35"/>
+
+          <rect x="57" y="50" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="67" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="72" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-terrazzo)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="17" fill="#6b8e78" stroke="#171717" stroke-width="0.4"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 5: M-TYPE DESIGNER SKINS 3 & 4 (INDIGO ASANOHA & CLASSIC LEATHERETTE) -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装②：M型ライカ風（和モダン麻の葉 ＆ シボ革）</div>
+        <div class="sheet-meta">実寸 1:1（好みの柄を選択）</div>
+      </div>
+      <div class="legend">
+        <strong>M-3：</strong> 日本の伝統文様「麻の葉」と生成りトップ。<strong>M-4：</strong> 本格シボ革テクスチャの王道ライカ。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 242" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- M3: Japanese Indigo Asanoha Pattern -->
+          <pattern id="pat-asanoha" width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="#1e3a5f"/>
+            <path d="M0,0 L16,16 M16,0 L0,16 M8,0 L8,16 M0,8 L16,8 M0,0 L8,4 L16,0 M0,16 L8,12 L16,16 M0,0 L4,8 L0,16 M16,0 L12,8 L16,16" stroke="#93c5fd" stroke-width="0.4" fill="none" opacity="0.7"/>
+          </pattern>
+          <!-- M4: Leatherette Pebbled Pattern -->
+          <pattern id="pat-leather" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#18181b"/>
+            <circle cx="1.2" cy="1.2" r="0.8" fill="#27272a"/>
+            <circle cx="3.2" cy="3.2" r="0.8" fill="#27272a"/>
+          </pattern>
+        </defs>
+
+        <!-- M-3: JAPANESE INDIGO ASANOHA -->
+        <text x="2" y="6" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">M-3：和モダン・藍染麻の葉（ジャパニーズ・クラフト柄）</text>
+        <g transform="translate(16, 10)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-asanoha)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="17" fill="#f5f5dc" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="#f5f5dc" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#c8102e" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <rect x="69" y="8" width="14" height="14" fill="#e7e5d0" stroke="#1e3a5f" stroke-width="0.4"/>
+          <circle cx="46" cy="15" r="6.5" fill="#e7e5d0" stroke="#1e3a5f" stroke-width="0.4"/>
+          <circle cx="106" cy="15" r="7.5" fill="#e7e5d0" stroke="#1e3a5f" stroke-width="0.4"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#1e3a5f" font-family="serif">LEICA WA-MODERN EDITION</text>
+
+          <rect x="30" y="30" width="92" height="17" fill="#f5f5dc" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="47" width="92" height="43" fill="url(#pat-asanoha)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="40" y="33.5" width="8" height="10" fill="#0f172a" stroke="#1e3a5f" stroke-width="0.45"/>
+          <rect x="55" y="34.5" width="15" height="8" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.4"/>
+          <rect x="88" y="35" width="6" height="7" fill="#0f172a" stroke="#1e3a5f" stroke-width="0.4"/>
+          <circle cx="108" cy="38.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.35"/>
+
+          <rect x="57" y="50" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="67" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="72" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-asanoha)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="17" fill="#f5f5dc" stroke="#171717" stroke-width="0.4"/>
+        </g>
+
+        <!-- M-4: CLASSIC SILVER & LEATHERETTE -->
+        <text x="2" y="122" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">M-4：クラシック・シルバー＆シボ革（王道ヴィンテージ仕様）</text>
+        <g transform="translate(16, 126)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-leather)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="17" fill="url(#grad-silver)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="url(#grad-silver)" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#c8102e" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <rect x="69" y="8" width="14" height="14" fill="#d1d5db" stroke="#4b5563" stroke-width="0.4"/>
+          <circle cx="46" cy="15" r="6.5" fill="#d1d5db" stroke="#4b5563" stroke-width="0.4"/>
+          <circle cx="106" cy="15" r="7.5" fill="#d1d5db" stroke="#4b5563" stroke-width="0.4"/>
+          <circle cx="106" cy="15" r="3" fill="#9ca3af" stroke="#4b5563" stroke-width="0.3"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#374151" font-family="serif">LEICA M3 PINHOLE CLASSIC</text>
+
+          <rect x="30" y="30" width="92" height="17" fill="url(#grad-silver)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="47" width="92" height="43" fill="url(#pat-leather)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="40" y="33.5" width="8" height="10" fill="#111827" stroke="#6b7280" stroke-width="0.45"/>
+          <rect x="55" y="34.5" width="15" height="8" fill="#f9fafb" stroke="#6b7280" stroke-width="0.4"/>
+          <rect x="88" y="35" width="6" height="7" fill="#111827" stroke="#6b7280" stroke-width="0.4"/>
+          <circle cx="108" cy="38.5" r="3.6" fill="#c8102e" stroke="#ffffff" stroke-width="0.3"/>
+          <text x="108" y="39.4" text-anchor="middle" font-size="1.9" font-weight="bold" fill="#ffffff" font-family="sans-serif">Leica</text>
+
+          <rect x="57" y="50" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="67" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="72" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-leather)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="17" fill="url(#grad-silver)" stroke="#171717" stroke-width="0.4"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 6: BARNACK DESIGNER SKINS 1 & 2 (MEMPHIS POP & NORDIC BOTANICAL) -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装③：バルナック型（メンフィスポップ ＆ 北欧花柄）</div>
+        <div class="sheet-meta">実寸 1:1（好みの柄を選択）</div>
+      </div>
+      <div class="legend">
+        <strong>B-1：</strong> 80年代アート風の楽しい幾何学柄。<strong>B-2：</strong> ナチュラルな北欧小花・リーフ柄。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 242" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- B1: Memphis Pop Pattern -->
+          <pattern id="pat-memphis" width="18" height="18" patternUnits="userSpaceOnUse">
+            <rect width="18" height="18" fill="#99f6e4"/>
+            <circle cx="4" cy="4" r="2" fill="#f43f5e"/>
+            <path d="M 9,3 L 15,3 L 12,9 Z" fill="#facc15"/>
+            <path d="M 2,13 Q 5,10 8,13 T 14,13" stroke="#1e293b" stroke-width="0.8" fill="none"/>
+            <circle cx="15" cy="14" r="1.3" fill="#3b82f6"/>
+          </pattern>
+          <!-- B2: Nordic Botanical Pattern -->
+          <pattern id="pat-botanical" width="18" height="18" patternUnits="userSpaceOnUse">
+            <rect width="18" height="18" fill="#dbeafe"/>
+            <circle cx="9" cy="9" r="2" fill="#fbbf24"/>
+            <circle cx="9" cy="5.5" r="1.8" fill="#ffffff"/>
+            <circle cx="9" cy="12.5" r="1.8" fill="#ffffff"/>
+            <circle cx="5.5" cy="9" r="1.8" fill="#ffffff"/>
+            <circle cx="12.5" cy="9" r="1.8" fill="#ffffff"/>
+            <ellipse cx="3" cy="3" rx="2" ry="1" transform="rotate(45 3 3)" fill="#65a30d"/>
+            <ellipse cx="15" cy="15" rx="2" ry="1" transform="rotate(45 15 15)" fill="#65a30d"/>
+          </pattern>
+        </defs>
+
+        <!-- B-1: MEMPHIS POP -->
+        <text x="2" y="6" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">B-1：バルナック型 メンフィス・ポップ（ミント＆コーラル柄）</text>
+        <g transform="translate(16, 10)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-memphis)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="12" fill="#fb7185" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="#fb7185" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#1e293b" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <circle cx="44" cy="15" r="6.5" fill="#fef08a" stroke="#1e293b" stroke-width="0.45"/>
+          <circle cx="108" cy="15" r="6.5" fill="#fef08a" stroke="#1e293b" stroke-width="0.45"/>
+          <circle cx="86" cy="15" r="4" fill="#99f6e4" stroke="#1e293b" stroke-width="0.4"/>
+          <rect x="61" y="8" width="16" height="12" fill="#fff1f2" stroke="#1e293b" stroke-width="0.4"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#fff1f2" font-family="sans-serif">MEMPHIS BARNACK POP</text>
+
+          <rect x="30" y="30" width="92" height="12" fill="#fb7185" stroke="#1e293b" stroke-width="0.4"/>
+          <rect x="30" y="42" width="92" height="48" fill="url(#pat-memphis)" stroke="#171717" stroke-width="0.4"/>
+          <circle cx="51" cy="36" r="3.4" fill="#1e293b" stroke="#fef08a" stroke-width="0.5"/>
+          <circle cx="65" cy="36" r="3.4" fill="#1e293b" stroke="#fef08a" stroke-width="0.5"/>
+          <circle cx="43" cy="57" r="5" fill="#fef08a" stroke="#1e293b" stroke-width="0.4"/>
+          <text x="43" y="57.8" text-anchor="middle" font-size="2.0" font-weight="bold" fill="#1e293b">POP</text>
+
+          <rect x="57" y="48" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="65" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="70" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-memphis)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="12" fill="#fb7185" stroke="#171717" stroke-width="0.4"/>
+        </g>
+
+        <!-- B-2: NORDIC BOTANICAL -->
+        <text x="2" y="122" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">B-2：バルナック型 北欧ボタニカル（パステル花柄＆クリーム）</text>
+        <g transform="translate(16, 126)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-botanical)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="12" fill="#fef9c3" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="#fef9c3" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#c8102e" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <circle cx="44" cy="15" r="6.5" fill="#fde68a" stroke="#65a30d" stroke-width="0.45"/>
+          <circle cx="108" cy="15" r="6.5" fill="#fde68a" stroke="#65a30d" stroke-width="0.45"/>
+          <circle cx="86" cy="15" r="4" fill="#d9f99d" stroke="#65a30d" stroke-width="0.4"/>
+          <rect x="61" y="8" width="16" height="12" fill="#ecfccb" stroke="#65a30d" stroke-width="0.4"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#4d7c0f" font-family="serif">Nordic Flower Barnack</text>
+
+          <rect x="30" y="30" width="92" height="12" fill="#fef9c3" stroke="#65a30d" stroke-width="0.4"/>
+          <rect x="30" y="42" width="92" height="48" fill="url(#pat-botanical)" stroke="#171717" stroke-width="0.4"/>
+          <circle cx="51" cy="36" r="3.4" fill="#3f6212" stroke="#fef08a" stroke-width="0.5"/>
+          <circle cx="65" cy="36" r="3.4" fill="#3f6212" stroke="#fef08a" stroke-width="0.5"/>
+          <circle cx="43" cy="57" r="5" fill="#fef9c3" stroke="#65a30d" stroke-width="0.4"/>
+          <text x="43" y="57.8" text-anchor="middle" font-size="2.0" font-weight="bold" fill="#4d7c0f">LEAF</text>
+
+          <rect x="57" y="48" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="65" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="70" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-botanical)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="12" fill="#fef9c3" stroke="#171717" stroke-width="0.4"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 7: BARNACK DESIGNER SKINS 3 & 4 (WALNUT WOOD & GALAXY) -->
+    <div class="template-page">
+      <div class="sheet-header">
+        <div class="sheet-title">デザイナーズ外装④：バルナック型（木目ウッド ＆ 宇宙星空）</div>
+        <div class="sheet-meta">実寸 1:1（好みの柄を選択）</div>
+      </div>
+      <div class="legend">
+        <strong>B-3：</strong> ウォールナット木目×真鍮ゴールド。<strong>B-4：</strong> 星と月がきらめく科学クラブ人気の宇宙柄。
+      </div>
+
+      <svg class="template-svg" viewBox="0 0 184 242" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- B3: Walnut Wood Pattern -->
+          <pattern id="pat-wood" width="24" height="12" patternUnits="userSpaceOnUse">
+            <rect width="24" height="12" fill="#78350f"/>
+            <path d="M0,3 Q12,1 24,3 M0,7 Q12,9 24,7 M0,11 Q12,10 24,11" stroke="#451a03" stroke-width="0.7" fill="none"/>
+            <path d="M0,5 Q8,6 16,4 T24,5" stroke="#92400e" stroke-width="0.5" fill="none"/>
+          </pattern>
+          <!-- B4: Galaxy Night Sky Pattern -->
+          <pattern id="pat-galaxy" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="#0f172a"/>
+            <circle cx="4" cy="5" r="0.8" fill="#fef08a"/>
+            <circle cx="14" cy="3" r="0.5" fill="#ffffff"/>
+            <circle cx="17" cy="14" r="0.9" fill="#38bdf8"/>
+            <circle cx="7" cy="16" r="0.6" fill="#ffffff"/>
+            <path d="M 10,9 L 11,11 L 13,11 L 11.5,12.5 L 12,14.5 L 10,13.5 L 8,14.5 L 8.5,12.5 L 7,11 L 9,11 Z" fill="#facc15" transform="scale(0.6) translate(6, 4)"/>
+          </pattern>
+        </defs>
+
+        <!-- B-3: WALNUT WOOD & BRASS -->
+        <text x="2" y="6" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">B-3：バルナック型 ウォールナット木目＆真鍮ゴールド</text>
+        <g transform="translate(16, 10)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-wood)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="12" fill="#d97706" stroke="#171717" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="#d97706" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#451a03" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <circle cx="44" cy="15" r="6.5" fill="#fbbf24" stroke="#451a03" stroke-width="0.45"/>
+          <circle cx="108" cy="15" r="6.5" fill="#fbbf24" stroke="#451a03" stroke-width="0.45"/>
+          <circle cx="86" cy="15" r="4" fill="#fde68a" stroke="#451a03" stroke-width="0.4"/>
+          <rect x="61" y="8" width="16" height="12" fill="#b45309" stroke="#fef3c7" stroke-width="0.4"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#fef3c7" font-family="serif">WOODCRAFT BARNACK</text>
+
+          <rect x="30" y="30" width="92" height="12" fill="#d97706" stroke="#451a03" stroke-width="0.4"/>
+          <rect x="30" y="42" width="92" height="48" fill="url(#pat-wood)" stroke="#171717" stroke-width="0.4"/>
+          <circle cx="51" cy="36" r="3.4" fill="#451a03" stroke="#fef3c7" stroke-width="0.5"/>
+          <circle cx="65" cy="36" r="3.4" fill="#451a03" stroke="#fef3c7" stroke-width="0.5"/>
+          <circle cx="43" cy="57" r="5" fill="#fbbf24" stroke="#451a03" stroke-width="0.4"/>
+          <text x="43" y="57.8" text-anchor="middle" font-size="2.0" font-weight="bold" fill="#451a03">WOOD</text>
+
+          <rect x="57" y="48" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="65" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="70" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-wood)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="12" fill="#d97706" stroke="#171717" stroke-width="0.4"/>
+        </g>
+
+        <!-- B-4: GALAXY NIGHT SKY -->
+        <text x="2" y="122" font-size="3.8" font-weight="bold" fill="#1a1a1a" font-family="Noto Sans CJK JP, sans-serif">B-4：バルナック型 ギャラクシー宇宙柄（夜空＆ゴールド星）</text>
+        <g transform="translate(16, 126)">
+          <rect x="0" y="30" width="30" height="60" fill="url(#pat-galaxy)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="0" y="30" width="30" height="12" fill="#1e293b" stroke="#38bdf8" stroke-width="0.4"/>
+          <rect x="30" y="0" width="92" height="30" fill="#1e293b" stroke="#171717" stroke-width="0.45"/>
+          <line x1="30" y1="30" x2="122" y2="30" stroke="#38bdf8" stroke-width="0.35" stroke-dasharray="2,1.5"/>
+          <circle cx="44" cy="15" r="6.5" fill="#334155" stroke="#38bdf8" stroke-width="0.45"/>
+          <circle cx="108" cy="15" r="6.5" fill="#334155" stroke="#38bdf8" stroke-width="0.45"/>
+          <circle cx="86" cy="15" r="4" fill="#facc15" stroke="#0f172a" stroke-width="0.4"/>
+          <rect x="61" y="8" width="16" height="12" fill="#0f172a" stroke="#38bdf8" stroke-width="0.4"/>
+          <text x="76" y="27" text-anchor="middle" font-size="2.4" fill="#7dd3fc" font-family="sans-serif">COSMIC SCIENCE CLUB</text>
+
+          <rect x="30" y="30" width="92" height="12" fill="#1e293b" stroke="#38bdf8" stroke-width="0.4"/>
+          <rect x="30" y="42" width="92" height="48" fill="url(#pat-galaxy)" stroke="#171717" stroke-width="0.4"/>
+          <circle cx="51" cy="36" r="3.4" fill="#0f172a" stroke="#facc15" stroke-width="0.5"/>
+          <circle cx="65" cy="36" r="3.4" fill="#0f172a" stroke="#facc15" stroke-width="0.5"/>
+          <circle cx="43" cy="57" r="5" fill="#facc15" stroke="#0f172a" stroke-width="0.4"/>
+          <text x="43" y="57.8" text-anchor="middle" font-size="2.0" font-weight="bold" fill="#0f172a">STAR</text>
+
+          <rect x="57" y="48" width="38" height="36" fill="#ffffff" stroke="#c8102e" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <text x="76" y="65" text-anchor="middle" font-size="2.8" font-weight="bold" fill="#c8102e" font-family="Noto Sans CJK JP, sans-serif">ここを切り抜く</text>
+          <text x="76" y="70" text-anchor="middle" font-size="2.3" fill="#525252" font-family="Noto Sans CJK JP, sans-serif">(シャッター窓)</text>
+
+          <rect x="122" y="30" width="30" height="60" fill="url(#pat-galaxy)" stroke="#171717" stroke-width="0.4"/>
+          <rect x="122" y="30" width="30" height="12" fill="#1e293b" stroke="#38bdf8" stroke-width="0.4"/>
+        </g>
+      </svg>
+    </div>
+
+  </main>
+</body>
+</html>
